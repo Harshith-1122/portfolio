@@ -164,19 +164,6 @@ export const projects = [
     ],
     tech: ['Python', 'React', 'AI'],
     image: 'shots/ai-health.svg', github: '', demo: ''
-  },
-  {
-    title: 'Automated File Watcher Script',
-    overview: 'A Bash automation script that monitors the filesystem for a target file and displays its contents once created without busy-waiting.',
-    features: ['Target file existence polling (! -f)', 'CPU-friendly 2-second sleep interval', 'Terminal status notifications', 'Automatic file content display via cat'],
-    howItWorks: [
-      'Defines TARGET_FILE="data_output.txt" and prints a waiting message in the terminal.',
-      'Polls continuously using while [ ! -f "$TARGET_FILE" ] until the file appears.',
-      'Executes sleep 2 on each iteration to prevent 100% CPU busy-waiting.',
-      'Prints a creation confirmation and outputs the file contents using cat.'
-    ],
-    tech: ['Bash', 'Shell Scripting', 'Linux CLI'],
-    image: 'shots/bash-file-watcher.png', github: '', demo: ''
   }
 ]
 
