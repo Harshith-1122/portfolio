@@ -23,13 +23,31 @@ export const aboutPoints = [
 export const skills = [
   { group: 'Programming Languages', items: ['Python', 'JavaScript', 'Java'] },
   { group: 'Frontend Development', items: ['React.js', 'HTML5', 'CSS3', 'JavaScript'] },
-  { group: 'Backend Development', items: ['Flask', 'Python'] },
+  { group: 'Backend Development', items: ['Flask', 'Django', 'Python'] },
   { group: 'Database', items: ['MySQL', 'SQLite'] },
   { group: 'Data Analytics', items: ['Data Analysis', 'Data Interpretation', 'Data Visualization'] },
   { group: 'Additional Skills', items: ['Problem Solving', 'Database Design', 'Full Stack Development'] }
 ]
 
 export const projects = [
+  {
+    title: 'MRIT 3.O Manufacturing Workspace (REPUAL)',
+    overview: 'A Django full-stack manufacturing workspace unifying a machine manual assistant, AI visual quality inspection (BIT-PLATE-CV-1.0), and SOP-cited quality incidents.',
+    features: [
+      'Machine Manual Assistant for HP-200 & AC-90 technical manuals',
+      'Single and batch Visual Quality Inspection using BIT-PLATE-CV-1.0',
+      'Role-based access control (Admin, Engineer, Supervisor) & review workflow',
+      'SOP-cited Quality Incidents API (/api/incidents) with Celery/Redis support'
+    ],
+    howItWorks: [
+      'Users sign in with role-based MRIT accounts (Admin, Engineer, Supervisor).',
+      'Engineers query HP-200/AC-90 machine manuals or upload P-PLATE01 images for single/batch CV inspection.',
+      'BIT-PLATE-CV-1.0 validates JPEG/PNG uploads and classifies Normal vs Defective with confidence.',
+      'Defective inspections create SOP-cited Quality Incidents (Q-PLATE-01/02) reviewed by Supervisors.'
+    ],
+    tech: ['Python', 'Django', 'DRF', 'SQLite', 'NumPy', 'Celery', 'Redis'],
+    image: 'shots/repu-manufacturing.svg', github: 'https://github.com/Harshith-1122/REPUAL', demo: ''
+  },
   {
     title: 'Smart Resume Keyword Matcher & Scorer',
     overview: 'A web application that analyzes how well a resume matches a job description by comparing keywords and calculating a match score.',

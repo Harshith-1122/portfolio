@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { X, Github, Play, CheckCircle2, Terminal, TrendingUp, HeartPulse, GraduationCap, Building2, FileSearch, ExternalLink, Layers } from 'lucide-react'
+import { X, Github, Play, CheckCircle2, Terminal, TrendingUp, HeartPulse, GraduationCap, Building2, FileSearch, ExternalLink, Layers, Factory } from 'lucide-react'
 
 function ResumeDemo() {
   const [resume, setResume] = useState('Python, Flask, React, JavaScript, MySQL, HTML, CSS, Git, REST API')
@@ -190,8 +190,56 @@ function BashWatcherDemo() {
   )
 }
 
+function ManufacturingDemo() {
+  const samples = [
+    { id: 'inspection_001.png', label: 'Normal', prob: 0.12, conf: 0.88, sop: 'No defect detected' },
+    { id: 'inspection_014.jpg', label: 'Defective', prob: 0.94, conf: 0.94, sop: 'Q-PLATE-01 & Q-PLATE-02 Containment' }
+  ]
+  const [role, setRole] = useState('engineer')
+  const [idx, setIdx] = useState(1)
+  const [incidentStatus, setIncidentStatus] = useState('Open (Pending Supervisor Review)')
+  const [comment, setComment] = useState('')
+  const cur = samples[idx]
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="flex items-center gap-2 text-xs text-slate-300"><Factory size={16} className="text-cyan-300" /> P-PLATE01 Inspection &amp; Incident Flow</span>
+        <div className="flex gap-1.5">
+          {['engineer', 'supervisor'].map((r) => (
+            <button key={r} onClick={() => setRole(r)} className={`rounded-full px-3 py-1 text-xs capitalize ${role === r ? 'bg-cyan-400 font-semibold text-slate-950' : 'bg-white/5 text-slate-300'}`}>{r}</button>
+          ))}
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {samples.map((s, i) => (
+          <button key={s.id} onClick={() => setIdx(i)} className={`glass rounded-xl px-3 py-2 text-xs ${idx === i ? 'border border-cyan-400 text-cyan-200' : 'text-slate-300'}`}>Sample: {s.id}</button>
+        ))}
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div className="glass rounded-xl p-3"><p className="text-[11px] text-slate-400">PREDICTED CLASS</p><p className={`text-lg font-bold ${cur.label === 'Defective' ? 'text-rose-400' : 'text-emerald-400'}`}>{cur.label}</p></div>
+        <div className="glass rounded-xl p-3"><p className="text-[11px] text-slate-400">CONFIDENCE</p><p className="text-lg font-bold text-cyan-300">{cur.conf}</p></div>
+        <div className="glass rounded-xl p-3"><p className="text-[11px] text-slate-400">SOP EVIDENCE</p><p className="text-xs font-semibold text-violet-200 mt-1">{cur.sop}</p></div>
+      </div>
+      {cur.label === 'Defective' && (
+        <div className="glass space-y-2 rounded-2xl p-3.5 text-xs">
+          <p className="text-slate-300">Quality Incident Status: <span className="font-semibold text-cyan-300">{incidentStatus}</span></p>
+          {role === 'engineer' ? (
+            <button onClick={() => setIncidentStatus('Submitted with Q-PLATE-01 & Q-PLATE-02 citations')} className="rounded-xl bg-violet-500 px-3.5 py-1.5 font-semibold text-white">Submit Quality Incident (Engineer)</button>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              <input value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Supervisor review comment..." className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-white" />
+              <button onClick={() => comment.trim() && setIncidentStatus(`Reviewed by Supervisor: "${comment.trim()}"`)} className="rounded-xl bg-emerald-500 px-3.5 py-1.5 font-semibold text-slate-950">Approve Review</button>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
 function SimulationDemo({ title }) {
   const t = title.toLowerCase()
+  if (t.includes('manufacturing') || t.includes('repual')) return <ManufacturingDemo />
   if (t.includes('resume')) return <ResumeDemo />
   if (t.includes('hostel')) return <BookingDemo mode="hostel" />
   if (t.includes('hotel')) return <BookingDemo mode="hotel" />

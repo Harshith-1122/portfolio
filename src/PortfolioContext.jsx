@@ -22,7 +22,9 @@ const BROKEN_DEMOS = new Set([
 const mergeProjects = (savedProjects, baseProjects) => {
   if (!Array.isArray(savedProjects)) return baseProjects
   const byTitle = new Map(baseProjects.map((p) => [p.title, p]))
-  return savedProjects.map((p) => {
+  const savedTitles = new Set(savedProjects.map((p) => p.title))
+  const missingNew = baseProjects.filter((p) => !savedTitles.has(p.title))
+  const updated = savedProjects.map((p) => {
     const def = byTitle.get(p.title)
     if (!def) return p
     const cleanDemo = BROKEN_DEMOS.has(p.demo) ? def.demo : (p.demo || def.demo)
@@ -34,6 +36,7 @@ const mergeProjects = (savedProjects, baseProjects) => {
       howItWorks: Array.isArray(p.howItWorks) && p.howItWorks.length ? p.howItWorks : def.howItWorks
     }
   })
+  return [...missingNew, ...updated]
 }
 
 const mergeWithDefaults = (saved) => {
