@@ -42,14 +42,14 @@ export const projects = [
     overview: 'A multi-interface management suite for business and personal tracking across desktop GUI, mobile web, and interactive CLI.',
     features: ['Desktop GUI application (app_gui.py)', 'Mobile web interface (app_mobile.html)', 'Interactive CLI and automated reporting', 'SQLite database persistence (business_tracker.db)'],
     tech: ['Python', 'HTML', 'SQLite'],
-    image: 'shots/business-suite.svg', github: 'https://github.com/Harshith-1122/Business-Personal-Management-Suite', demo: 'https://business-personal-management-suite.vercel.app'
+    image: 'shots/business-suite.svg', github: 'https://github.com/Harshith-1122/Business-Personal-Management-Suite', demo: 'https://harshith-1122.github.io/Business-Personal-Management-Suite/app_mobile.html'
   },
   {
     title: 'Hostel Room Booking System',
     overview: 'A web-based Hostel Room Booking System structured with an MVC architecture for managing rooms and bookings.',
     features: ['MVC architecture with controllers and models', 'Database-backed room and booking records', 'Server-rendered templates and static frontend', 'Deployed live web interface'],
     tech: ['Python', 'HTML', 'CSS', 'JavaScript'],
-    image: 'shots/hostel-booking.svg', github: 'https://github.com/Harshith-1122/hostel-room-booking-system', demo: 'https://harshith-1122.github.io/hostel-room-booking-system/'
+    image: 'shots/hostel-booking.svg', github: 'https://github.com/Harshith-1122/hostel-room-booking-system', demo: ''
   },
   {
     title: 'Hotel Room Booking System',
@@ -63,14 +63,14 @@ export const projects = [
     overview: 'An interactive ATM simulation web application featuring a Python backend, SQL schema, and browser interface.',
     features: ['Python server backend (server.py)', 'SQL database schema (schema.sql)', 'Interactive HTML/CSS/JS ATM UI', 'Standalone single-file HTML version'],
     tech: ['Python', 'HTML', 'CSS', 'JavaScript', 'SQL'],
-    image: 'shots/atm-simulator.svg', github: 'https://github.com/Harshith-1122/ATM-Simulator', demo: ''
+    image: 'shots/atm-simulator.svg', github: 'https://github.com/Harshith-1122/ATM-Simulator', demo: 'https://harshith-1122.github.io/ATM-Simulator/'
   },
   {
     title: 'Uniform Rental Management System',
     overview: 'A managed uniform rental web platform with customer and admin interfaces, PWA support, and garment tracking.',
     features: ['Customer portal and dedicated admin panel', 'Progressive Web App support (manifest & service worker)', 'Python backend (main.py)', 'Scheduled pickup, delivery, and garment tracking workflow'],
     tech: ['Python', 'HTML', 'CSS', 'JavaScript', 'PWA'],
-    image: 'shots/uniform-rental.svg', github: 'https://github.com/Harshith-1122/UNIFORM-RENTAL-', demo: ''
+    image: 'shots/uniform-rental.svg', github: 'https://github.com/Harshith-1122/UNIFORM-RENTAL-', demo: 'https://harshith-1122.github.io/UNIFORM-RENTAL-/'
   },
   {
     title: 'Student Grade Tracker',

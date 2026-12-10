@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Code2, Database, Layout, Server, BarChart3, Sparkles, Github, ExternalLink, GraduationCap, Award, Send, ImageIcon, Check, Heart } from 'lucide-react'
+import { Code2, Database, Layout, Server, BarChart3, Sparkles, Github, ExternalLink, GraduationCap, Award, Send, ImageIcon, Check, Heart, Play } from 'lucide-react'
 import { usePortfolio } from '../PortfolioContext'
 import { Section, Reveal, Tilt, Btn, Magnetic } from './ui'
 import { Socials } from './Layout'
+import ProjectDemoModal from './ProjectDemoModal'
 
 export const About = () => {
   const { data: { profile, aboutPoints } } = usePortfolio()
@@ -53,6 +54,7 @@ const Shot = ({ src, title }) => src
 
 export const Projects = () => {
   const { data: { projects } } = usePortfolio()
+  const [activeDemo, setActiveDemo] = useState(null)
   return (
     <Section id="projects" title="Projects That Define My Journey">
       <div className="grid gap-8 lg:grid-cols-2">
@@ -65,10 +67,13 @@ export const Projects = () => {
             <div className="mt-4 flex flex-wrap gap-2">{p.tech.map((t) => <span key={t} className="rounded-full bg-violet-500/15 px-3 py-1 text-xs text-violet-200">{t}</span>)}</div>
             <div className="mt-auto flex flex-wrap gap-3 pt-6">
               <Btn href={p.github || '#'} variant="glass" disabled={!p.github}><Github size={16} />GitHub</Btn>
-              <Btn href={p.demo || '#'} disabled={!p.demo}><ExternalLink size={16} />Live Demo</Btn>
+              {p.demo
+                ? <Btn href={p.demo}><ExternalLink size={16} />Live Demo</Btn>
+                : <Btn onClick={() => setActiveDemo(p)}><Play size={16} />Live Demo</Btn>}
             </div>
           </Tilt></Reveal>))}
       </div>
+      <ProjectDemoModal project={activeDemo} onClose={() => setActiveDemo(null)} />
     </Section>
   )
 }
