@@ -44,6 +44,6 @@ export function Btn({ href, onClick, variant = 'solid', disabled, children, ...r
   const dis = disabled ? ' pointer-events-none opacity-40' : ''
   const props = { className: base + styles + dis, ...rest }
   return href
-    ? <a href={disabled ? undefined : href} target={href.startsWith('#') || href.startsWith('/') ? undefined : '_blank'} rel="noopener noreferrer" aria-disabled={disabled} {...props}>{children}</a>
+    ? <a href={disabled ? undefined : href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" aria-disabled={disabled} {...props}>{children}</a>
     : <button type={rest.type || 'button'} onClick={onClick} disabled={disabled} {...props}>{children}</button>
 }
