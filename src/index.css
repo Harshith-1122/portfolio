@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html { scroll-behavior: smooth; }
+body { @apply font-body text-slate-300 antialiased; background: radial-gradient(ellipse at top, #0b1230 0%, #050816 55%, #02030a 100%); background-attachment: fixed; }
+h1, h2, h3 { @apply font-display; }
+.glass { @apply border border-white/10 bg-white/5 backdrop-blur-xl; box-shadow: 0 0 40px -12px rgba(99,102,241,.35); }
+.grad { @apply bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-cyan-300 to-violet-400; }
+:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
