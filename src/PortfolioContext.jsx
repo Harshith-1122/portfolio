@@ -14,14 +14,39 @@ const getDefaultData = () => ({
   journey: structuredClone(defaults.journey)
 })
 
+const BROKEN_DEMOS = new Set([
+  'https://business-personal-management-suite.vercel.app',
+  'https://harshith-1122.github.io/hostel-room-booking-system/'
+])
+
+const mergeProjects = (savedProjects, baseProjects) => {
+  if (!Array.isArray(savedProjects)) return baseProjects
+  const byTitle = new Map(baseProjects.map((p) => [p.title, p]))
+  return savedProjects.map((p) => {
+    const def = byTitle.get(p.title)
+    if (!def) return p
+    const cleanDemo = BROKEN_DEMOS.has(p.demo) ? def.demo : (p.demo || def.demo)
+    return {
+      ...def,
+      ...p,
+      image: p.image && !p.image.startsWith('/shots/') ? p.image : def.image,
+      demo: cleanDemo,
+      howItWorks: Array.isArray(p.howItWorks) && p.howItWorks.length ? p.howItWorks : def.howItWorks
+    }
+  })
+}
+
 const mergeWithDefaults = (saved) => {
   const base = getDefaultData()
   if (!saved || typeof saved !== 'object') return base
+  const mergedProfile = { ...base.profile, ...(saved.profile || {}) }
+  if (mergedProfile.photo === '/me.jpg') mergedProfile.photo = base.profile.photo
+  if (mergedProfile.resume === '/resume.pdf') mergedProfile.resume = base.profile.resume
   return {
-    profile: { ...base.profile, ...(saved.profile || {}) },
+    profile: mergedProfile,
     aboutPoints: Array.isArray(saved.aboutPoints) ? saved.aboutPoints : base.aboutPoints,
     skills: Array.isArray(saved.skills) ? saved.skills : base.skills,
-    projects: Array.isArray(saved.projects) ? saved.projects : base.projects,
+    projects: mergeProjects(saved.projects, base.projects),
     education: Array.isArray(saved.education) ? saved.education : base.education,
     achievements: Array.isArray(saved.achievements) ? saved.achievements : base.achievements,
     journey: Array.isArray(saved.journey) ? saved.journey : base.journey

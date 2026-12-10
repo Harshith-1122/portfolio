@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X, Plus, Trash2, Save, RotateCcw, Upload, LayoutDashboard } from 'lucide-react'
 import { usePortfolio } from '../PortfolioContext'
@@ -74,7 +75,7 @@ export default function Dashboard({ open, onClose }) {
   const addListItem = (section, item) =>
     setDraft((d) => ({ ...d, [section]: [item, ...d[section]] }))
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 p-3 backdrop-blur-md sm:p-6">
@@ -238,6 +239,7 @@ export default function Dashboard({ open, onClose }) {
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   )
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Code2, Database, Layout, Server, BarChart3, Sparkles, Github, ExternalLink, GraduationCap, Award, Send, ImageIcon, Check, Heart, Play } from 'lucide-react'
+import { Code2, Database, Layout, Server, BarChart3, Sparkles, Github, ExternalLink, GraduationCap, Award, Send, ImageIcon, Check, Heart, Play, Layers } from 'lucide-react'
 import { usePortfolio } from '../PortfolioContext'
 import { Section, Reveal, Tilt, Btn, Magnetic } from './ui'
 import { Socials } from './Layout'
@@ -54,26 +54,32 @@ const Shot = ({ src, title }) => src
 
 export const Projects = () => {
   const { data: { projects } } = usePortfolio()
-  const [activeDemo, setActiveDemo] = useState(null)
+  const [modalState, setModalState] = useState({ project: null, tab: 'demo' })
+  const openModal = (project, tab = 'demo') => setModalState({ project, tab })
   return (
     <Section id="projects" title="Projects That Define My Journey">
       <div className="grid gap-8 lg:grid-cols-2">
         {projects.map((p, i) => (
           <Reveal key={p.title + i}><Tilt className="glass flex h-full flex-col rounded-3xl p-6" max={6}>
-            <div className="aspect-video overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-900/50 to-cyan-900/20"><Shot src={p.image} title={p.title} /></div>
+            <button type="button" onClick={() => openModal(p, 'demo')} className="group relative aspect-video w-full overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-900/50 to-cyan-900/20 text-left">
+              <Shot src={p.image} title={p.title} />
+              <span className="glass absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-cyan-200 opacity-90 transition group-hover:scale-105">
+                <Play size={12} /> Open Live Demo
+              </span>
+            </button>
             <h3 className="mt-5 text-2xl font-bold text-white">{p.title}</h3>
             <p className="mt-2 text-sm">{p.overview}</p>
             <ul className="mt-4 grid gap-1.5 text-sm">{p.features.map((f) => <li key={f} className="flex gap-2"><Check size={14} className="mt-1 shrink-0 text-cyan-300" />{f}</li>)}</ul>
             <div className="mt-4 flex flex-wrap gap-2">{p.tech.map((t) => <span key={t} className="rounded-full bg-violet-500/15 px-3 py-1 text-xs text-violet-200">{t}</span>)}</div>
-            <div className="mt-auto flex flex-wrap gap-3 pt-6">
-              <Btn href={p.github || '#'} variant="glass" disabled={!p.github}><Github size={16} />GitHub</Btn>
-              {p.demo
-                ? <Btn href={p.demo}><ExternalLink size={16} />Live Demo</Btn>
-                : <Btn onClick={() => setActiveDemo(p)}><Play size={16} />Live Demo</Btn>}
+            <div className="mt-auto flex flex-wrap gap-2.5 pt-6">
+              <Btn onClick={() => openModal(p, 'demo')}><Play size={16} />Live Demo</Btn>
+              <Btn onClick={() => openModal(p, 'how')} variant="glass"><Layers size={16} />How It Works</Btn>
+              {p.github && <Btn href={p.github} variant="glass"><Github size={16} />GitHub</Btn>}
+              {p.demo && <Btn href={p.demo} variant="glass"><ExternalLink size={16} />Open Site</Btn>}
             </div>
           </Tilt></Reveal>))}
       </div>
-      <ProjectDemoModal project={activeDemo} onClose={() => setActiveDemo(null)} />
+      <ProjectDemoModal project={modalState.project} initialTab={modalState.tab} onClose={() => setModalState({ project: null, tab: 'demo' })} />
     </Section>
   )
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { X, Github, Play, CheckCircle2, Terminal, TrendingUp, HeartPulse, GraduationCap, Building2, FileSearch } from 'lucide-react'
+import { X, Github, Play, CheckCircle2, Terminal, TrendingUp, HeartPulse, GraduationCap, Building2, FileSearch, ExternalLink, Layers } from 'lucide-react'
 
 function ResumeDemo() {
   const [resume, setResume] = useState('Python, Flask, React, JavaScript, MySQL, HTML, CSS, Git, REST API')
@@ -189,7 +190,7 @@ function BashWatcherDemo() {
   )
 }
 
-function DemoBody({ title }) {
+function SimulationDemo({ title }) {
   const t = title.toLowerCase()
   if (t.includes('resume')) return <ResumeDemo />
   if (t.includes('hostel')) return <BookingDemo mode="hostel" />
@@ -200,39 +201,100 @@ function DemoBody({ title }) {
   return <BashWatcherDemo />
 }
 
-export default function ProjectDemoModal({ project, onClose }) {
+export default function ProjectDemoModal({ project, initialTab = 'demo', onClose }) {
+  const [tab, setTab] = useState(initialTab)
+
   useEffect(() => {
+    setTab(initialTab)
+  }, [project, initialTab])
+
+  useEffect(() => {
+    if (!project) return
     const onKey = (e) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
+  }, [project, onClose])
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {project && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[85] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md">
-          <motion.div initial={{ scale: 0.95, y: 12 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 12 }} className="glass w-full max-w-2xl overflow-hidden rounded-3xl border border-white/15 bg-[#070d20]/95 shadow-2xl">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 z-[95] flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-6">
+          <motion.div initial={{ scale: 0.95, y: 12 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 12 }} onClick={(e) => e.stopPropagation()} className="glass flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#070d20]/95 shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400"><CheckCircle2 size={13} /> Interactive Portfolio Demo</span>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400">
+                  <CheckCircle2 size={13} /> {project.demo ? 'Live Hosted Web Application' : 'Interactive Portfolio Demo'}
+                </span>
                 <h3 className="font-display text-lg font-bold text-white">{project.title}</h3>
               </div>
               <button onClick={onClose} aria-label="Close demo" className="glass rounded-full p-2 text-slate-300 hover:text-white"><X size={18} /></button>
             </div>
-            <div className="p-5">
-              <DemoBody title={project.title} />
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-                <span className="flex items-center gap-1.5 text-[11px] text-slate-400"><Terminal size={13} /> Client-side preview for server/CLI project</span>
-                {project.github && (
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="glass inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-cyan-300 hover:bg-white/10">
-                    <Github size={14} /> View Full Source on GitHub
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-5 py-2.5">
+              <div className="flex gap-2">
+                <button onClick={() => setTab('demo')} className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${tab === 'demo' ? 'bg-gradient-to-r from-sky-400 to-violet-500 text-slate-950' : 'bg-white/5 text-slate-300 hover:bg-white/10'}`}>
+                  <Play size={13} /> Live Demo
+                </button>
+                <button onClick={() => setTab('how')} className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${tab === 'how' ? 'bg-gradient-to-r from-sky-400 to-violet-500 text-slate-950' : 'bg-white/5 text-slate-300 hover:bg-white/10'}`}>
+                  <Layers size={13} /> How It Works
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {project.demo && (
+                  <a href={project.demo} target="_blank" rel="noopener noreferrer" className="glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-white/10">
+                    <ExternalLink size={13} /> Open Fullscreen
                   </a>
                 )}
+                {project.github && (
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-cyan-300 hover:bg-white/10">
+                    <Github size={13} /> Source Code
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-5">
+              {tab === 'demo' ? (
+                project.demo ? (
+                  <div className="space-y-3">
+                    <iframe src={project.demo} title={project.title + ' Live Demo'} className="h-[420px] w-full rounded-2xl border border-white/15 bg-white" />
+                    <p className="text-[11px] text-slate-400">Running live from <span className="text-cyan-300">{project.demo}</span></p>
+                  </div>
+                ) : (
+                  <SimulationDemo title={project.title} />
+                )
+              ) : (
+                <div className="space-y-5">
+                  <p className="text-sm text-slate-300">{project.overview}</p>
+                  <div className="space-y-2.5">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Architecture &amp; Workflow</h4>
+                    {(project.howItWorks?.length ? project.howItWorks : project.features || []).map((step, idx) => (
+                      <div key={idx} className="glass flex items-start gap-3 rounded-2xl p-3.5 text-sm text-slate-200">
+                        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-gradient-to-r from-sky-400 to-violet-500 text-xs font-bold text-slate-950">{idx + 1}</span>
+                        <span>{step}</span>
+                      </div>
+                    ))}
+                  </div>
+                  {project.tech?.length > 0 && (
+                    <div>
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-300">Tech Stack</h4>
+                      <div className="mt-2 flex flex-wrap gap-2">{project.tech.map((t) => <span key={t} className="rounded-full bg-violet-500/15 px-3 py-1 text-xs text-violet-200">{t}</span>)}</div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-[11px] text-slate-400">
+                <span className="flex items-center gap-1.5"><Terminal size={13} /> {project.demo ? 'Embedded live GitHub Pages deployment' : 'Interactive client-side preview (server/CLI source on GitHub)'}</span>
+                <button onClick={() => setTab(tab === 'demo' ? 'how' : 'demo')} className="text-cyan-300 hover:underline">
+                  {tab === 'demo' ? 'View How It Works →' : '← Back to Live Demo'}
+                </button>
               </div>
             </div>
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   )
 }
