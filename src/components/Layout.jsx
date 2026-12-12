@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, X, ChevronLeft, ChevronRight, Github, Linkedin, Mail, LayoutDashboard } from 'lucide-react'
+import { Menu, X, ChevronLeft, ChevronRight, Github, Linkedin, Mail, LayoutDashboard, QrCode } from 'lucide-react'
 import { usePortfolio } from '../PortfolioContext'
 
 export const frames = [
@@ -29,7 +29,7 @@ export function Loader({ done }) {
   )
 }
 
-export function Navbar({ activeIndex, onSelectFrame, onOpenDashboard }) {
+export function Navbar({ activeIndex, onSelectFrame, onOpenDashboard, onOpenQr }) {
   const [open, setOpen] = useState(false)
   const select = (idx) => {
     onSelectFrame(idx)
@@ -53,11 +53,15 @@ export function Navbar({ activeIndex, onSelectFrame, onOpenDashboard }) {
               </li>
             ))}
           </ul>
+          <button onClick={onOpenQr} className="glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-cyan-300 transition hover:bg-white/10">
+            <QrCode size={14} /> CV QR
+          </button>
           <button onClick={onOpenDashboard} className="glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-cyan-300 transition hover:bg-white/10">
             <LayoutDashboard size={14} /> Dashboard
           </button>
         </div>
         <div className="flex items-center gap-2 md:hidden">
+          <button onClick={onOpenQr} aria-label="Open CV QR Code" className="glass rounded-full p-2 text-cyan-300"><QrCode size={16} /></button>
           <button onClick={onOpenDashboard} aria-label="Open Dashboard" className="glass rounded-full p-2 text-cyan-300"><LayoutDashboard size={16} /></button>
           <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">{open ? <X /> : <Menu />}</button>
         </div>

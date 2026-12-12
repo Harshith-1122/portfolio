@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, Download, Mail, Rocket } from 'lucide-react'
+import { ArrowRight, Download, Mail, QrCode, Rocket } from 'lucide-react'
 import { usePortfolio } from '../PortfolioContext'
 import { Btn, Magnetic } from './ui'
 import { Socials } from './Layout'
@@ -20,7 +20,7 @@ function useTyper(words) {
   return t
 }
 
-export default function Hero({ onSelectFrame }) {
+export default function Hero({ onSelectFrame, onOpenQr }) {
   const { data: { profile } } = usePortfolio()
   const typed = useTyper(profile.roles?.length ? profile.roles : ['Full Stack Developer'])
   return (
@@ -34,6 +34,7 @@ export default function Hero({ onSelectFrame }) {
         <div className="mt-8 flex flex-wrap gap-3">
           <Magnetic><Btn onClick={() => onSelectFrame?.(3)}><Rocket size={16} />Explore My Work</Btn></Magnetic>
           <Magnetic><Btn href={profile.resume} variant="glass" download><Download size={16} />Download My Resume</Btn></Magnetic>
+          <Magnetic><Btn onClick={() => onOpenQr?.('resume')} variant="glass"><QrCode size={16} />Resume QR</Btn></Magnetic>
           <Magnetic><Btn onClick={() => onSelectFrame?.(6)} variant="glass"><Mail size={16} />Contact Me</Btn></Magnetic>
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-4">

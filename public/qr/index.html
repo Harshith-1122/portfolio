@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV QR Code — Harshith</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-accent: #1e293b;
+      --surface: #111827;
+      --surface-elevated: #1f2937;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --success: #22c55e;
+      --radius: 18px;
+      --shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.14), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .panel {
+      background: rgba(17, 24, 39, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .ask-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .ask-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ask-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(148, 163, 184, 0.45);
+      background: #273449;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .status-note {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      min-height: 1.3em;
+    }
+
+    .qr-card {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      animation: popIn 0.24s ease-out;
+    }
+
+    .qr-card.visible {
+      display: flex;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .qr-card-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .qr-card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .mode-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #ffffff;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-frame svg {
+      width: 240px;
+      height: 240px;
+      display: block;
+    }
+
+    .url-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .url-pill:hover {
+      border-color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .actions .btn {
+      font-size: 0.85rem;
+      padding: 9px 13px;
+    }
+
+    .copied {
+      color: var(--success) !important;
+      border-color: rgba(34, 197, 94, 0.5) !important;
+    }
+
+    @media (max-width: 480px) {
+      .ask-form {
+        flex-direction: column;
+      }
+      .qr-frame svg {
+        width: 205px;
+        height: 205px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .panel {
+        background: #ffffff !important;
+        border: 2px solid #e2e8f0 !important;
+        box-shadow: none !important;
+        color: #000000 !important;
+      }
+      .qr-card {
+        display: flex !important;
+      }
+      .qr-card-desc,
+      .url-pill {
+        color: #1e293b !important;
+        background: #f8fafc !important;
+        border-color: #cbd5e1 !important;
+      }
+      .qr-frame {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="panel no-print" aria-label="CV request trigger">
+      <div class="header">
+        <span class="badge">CV Assistant</span>
+        <button type="button" class="chip" id="toggleModeBtn" title="Show or hide QR card">Show QR</button>
+      </div>
+      <h1>Need my CV?</h1>
+      <p class="subtitle">Ask for my CV or resume below, or tap a quick action to display the scannable QR code.</p>
+
+      <form class="ask-form" id="askForm">
+        <input
+          type="text"
+          id="askInput"
+          class="ask-input"
+          placeholder="Ask e.g. 'Can I see your CV?'"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">Ask</button>
+      </form>
+
+      <div class="chips">
+        <button type="button" class="chip" data-query="Can I see your CV?">Show CV</button>
+        <button type="button" class="chip" data-query="Share your resume">Resume QR</button>
+        <button type="button" class="chip" data-query="Portfolio link">Portfolio</button>
+      </div>
+
+      <div class="status-note" id="statusNote" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="panel qr-card" id="qrCard" aria-label="Scannable CV QR Code">
+      <div class="mode-tabs no-print" role="tablist" aria-label="Scanner type">
+        <button type="button" class="mode-tab active" id="tabResume" role="tab" aria-selected="true" data-mode="resume">Resume / CV</button>
+        <button type="button" class="mode-tab" id="tabPortfolio" role="tab" aria-selected="false" data-mode="portfolio">Portfolio</button>
+      </div>
+
+      <div>
+        <h2 class="qr-card-title" id="qrTitle">Scan for Resume / CV</h2>
+        <p class="qr-card-desc" id="qrDesc">Point your phone camera at this QR code to open the resume PDF directly.</p>
+      </div>
+
+      <div class="qr-frame" id="qrContainer"></div>
+
+      <a
+        href="https://harshith-1122.github.io/portfolio/resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="url-pill"
+        id="cvLink"
+      >
+        https://harshith-1122.github.io/portfolio/resume.pdf
+      </a>
+
+      <div class="actions no-print">
+        <a
+          href="https://harshith-1122.github.io/portfolio/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          id="openLinkBtn"
+        >
+          Open Link
+        </a>
+        <button type="button" class="btn btn-secondary" id="copyBtn">Copy Link</button>
+        <button type="button" class="btn btn-secondary" id="downloadPngBtn">Download PNG</button>
+        <button type="button" class="btn btn-secondary" id="downloadSvgBtn">Download SVG</button>
+        <button type="button" class="btn btn-secondary" id="printBtn">Print Card</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TARGETS = {
+      resume: {
+        title: "Scan for Resume / CV",
+        desc: "Point your phone camera at this QR code to open the resume PDF directly.",
+        url: "https://harshith-1122.github.io/portfolio/resume.pdf",
+        filePrefix: "resume-qr-code",
+        grid: [
+          "1111111000011010111011110110001111111",
+          "1000001011111010111011011000001000001",
+          "1011101001011100011101010100001011101",
+          "1011101011010101111101011101101011101",
+          "1011101011100011110001001110001011101",
+          "1000001000000101001100010110001000001",
+          "1111111010101010101010101010101111111",
+          "0000000010101010000000110011100000000",
+          "0101111010010010111010010110111011010",
+          "0111010000101010010111110110110111100",
+          "0011011001000111101010111101011000001",
+          "0010100001100010100110011011011111101",
+          "0111101111001111011010000001101101010",
+          "0101100111111010001100110111110010100",
+          "0010001100100010100011101011101101111",
+          "1001000000000011110100011000011011101",
+          "0010001000111011101101010101011100101",
+          "0110110011111110110111011101100000010",
+          "1010001010110000000001110001100011101",
+          "0100010010010111001010001101010110001",
+          "0111101101010101100010001011111011011",
+          "0000000011011101101000110011110111010",
+          "1100111100011010111110010011011010101",
+          "1001000100010101100000111011111100100",
+          "1000101111111110100110101110101101011",
+          "1000110100111010011110010001100111100",
+          "1100101011110011000010101101101000111",
+          "1011110111001100010010100010010111100",
+          "1001111000100010101100110101111111100",
+          "0000000010000011101101100101100011100",
+          "1111111000000110110100010110101011101",
+          "1000001010010000010101001101100011011",
+          "1011101010111010100011001011111110000",
+          "1011101010100000100010100100001101010",
+          "1011101000101101110001101001000110011",
+          "1000001011110010101000000001011110111",
+          "1111111001101011000100001001110000001"
+        ]
+      },
+      portfolio: {
+        title: "Scan for Portfolio",
+        desc: "Point your phone camera at this QR code to open the portfolio website.",
+        url: "https://harshith-1122.github.io/portfolio/",
+        filePrefix: "portfolio-qr-code",
+        grid: [
+          "1111111000111000010010100000101111111",
+          "1000001000001110110010110000101000001",
+          "1011101011010100100001101101101011101",
+          "1011101010110111111100111100101011101",
+          "1011101001111001111001100110001011101",
+          "1000001000111101101111101110001000001",
+          "1111111010101010101010101010101111111",
+          "0000000001011011010010100101100000000",
+          "0001101101110010101100101000100001100",
+          "1001000011110110010001011111000111000",
+          "0100101110010100100001001101111000101",
+          "1110100110110010110111010010111101110",
+          "0010011000011010000101111000101100000",
+          "0111010001010010001010001111010010110",
+          "1111011011100010001110010101111101111",
+          "0000100110101101000001101001101111100",
+          "0111001100001110110111011111101100111",
+          "0101110011110101000001101111110100110",
+          "0111111110011100100001100111010010001",
+          "0001100101000111100101011100101101000",
+          "1010101101001000101111110010111011000",
+          "0110000011111100110101011111110111100",
+          "0011111011111001111011001101000010101",
+          "0101100101101101001001010011100101111",
+          "1100001001110111100010110110101101011",
+          "1001000001101000010001101011100010000",
+          "1101101111001100001000100101101101001",
+          "1011000000110010010010001010010111100",
+          "1000111011011110100011110100111110111",
+          "0000000010101011100110100000100011100",
+          "1111111010001100001001110010101011101",
+          "1000001001110001100000010111100011011",
+          "1011101011010000011111111001111110001",
+          "1011101011000011001000000101101100000",
+          "1011101001011110010010001100000111011",
+          "1000001000100100000110100010010101111",
+          "1111111001100010110110101011111101001"
+        ]
+      }
+    };
+
+    let activeMode = "resume";
+
+    function buildQrSvg(grid, url, quiet = 4) {
+      const n = grid.length;
+      const total = n + quiet * 2;
+      let rects = "";
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (grid[r][c] === "1") {
+            rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1"/>`;
+          }
+        }
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" role="img" aria-label="QR code for ${url}"><rect width="${total}" height="${total}" fill="#ffffff"/><g fill="#000000">${rects}</g></svg>`;
+    }
+
+    const qrContainer = document.getElementById("qrContainer");
+    const qrCard = document.getElementById("qrCard");
+    const qrTitle = document.getElementById("qrTitle");
+    const qrDesc = document.getElementById("qrDesc");
+    const cvLink = document.getElementById("cvLink");
+    const openLinkBtn = document.getElementById("openLinkBtn");
+    const statusNote = document.getElementById("statusNote");
+    const askInput = document.getElementById("askInput");
+    const toggleModeBtn = document.getElementById("toggleModeBtn");
+    const tabResume = document.getElementById("tabResume");
+    const tabPortfolio = document.getElementById("tabPortfolio");
+
+    function renderMode(mode) {
+      activeMode = TARGETS[mode] ? mode : "resume";
+      const cfg = TARGETS[activeMode];
+      qrTitle.textContent = cfg.title;
+      qrDesc.textContent = cfg.desc;
+      cvLink.href = cfg.url;
+      cvLink.textContent = cfg.url;
+      openLinkBtn.href = cfg.url;
+      qrContainer.innerHTML = buildQrSvg(cfg.grid, cfg.url, 4);
+
+      const isResume = activeMode === "resume";
+      tabResume.classList.toggle("active", isResume);
+      tabResume.setAttribute("aria-selected", String(isResume));
+      tabPortfolio.classList.toggle("active", !isResume);
+      tabPortfolio.setAttribute("aria-selected", String(!isResume));
+    }
+
+    function showQrCard(mode, reasonText) {
+      if (mode) {
+        renderMode(mode);
+      }
+      qrCard.classList.add("visible");
+      toggleModeBtn.textContent = "Hide QR";
+      if (reasonText) {
+        statusNote.textContent = reasonText;
+      }
+    }
+
+    function hideQrCard() {
+      qrCard.classList.remove("visible");
+      toggleModeBtn.textContent = "Show QR";
+      statusNote.textContent = "";
+    }
+
+    function detectRequestedMode(text) {
+      if (/\b(cv|resume|curriculum|vitae|pdf)\b/i.test(text)) {
+        return "resume";
+      }
+      if (/\b(portfolio|projects|work|website|site|profile|bio|link|qr)\b/i.test(text)) {
+        return "portfolio";
+      }
+      return null;
+    }
+
+    function handleQuery(rawText) {
+      const text = rawText.trim();
+      if (!text) {
+        showQrCard("resume", "Here is the Resume / CV QR code — scan it to open the PDF.");
+        return;
+      }
+      const mode = detectRequestedMode(text);
+      if (mode === "resume") {
+        showQrCard("resume", "Here is the Resume / CV QR code — scanning it opens " + TARGETS.resume.url);
+      } else if (mode === "portfolio") {
+        showQrCard("portfolio", "Here is the Portfolio QR code — scanning it opens " + TARGETS.portfolio.url);
+      } else {
+        statusNote.textContent = "Try asking for 'resume', 'CV', or 'portfolio' to display the QR code.";
+      }
+    }
+
+    renderMode("resume");
+
+    document.getElementById("askForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleQuery(askInput.value);
+    });
+
+    document.querySelectorAll("[data-query]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const q = btn.getAttribute("data-query");
+        askInput.value = q;
+        handleQuery(q);
+      });
+    });
+
+    [tabResume, tabPortfolio].forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const mode = tab.getAttribute("data-mode");
+        showQrCard(mode, "Showing " + (mode === "resume" ? "Resume / CV" : "Portfolio") + " QR code.");
+      });
+    });
+
+    toggleModeBtn.addEventListener("click", () => {
+      if (qrCard.classList.contains("visible")) {
+        hideQrCard();
+      } else {
+        showQrCard(activeMode, "Showing " + (activeMode === "resume" ? "Resume / CV" : "Portfolio") + " QR code.");
+      }
+    });
+
+    const copyBtn = document.getElementById("copyBtn");
+    copyBtn.addEventListener("click", async () => {
+      const url = TARGETS[activeMode].url;
+      try {
+        await navigator.clipboard.writeText(url);
+        copyBtn.textContent = "Copied!";
+        copyBtn.classList.add("copied");
+        setTimeout(() => {
+          copyBtn.textContent = "Copy Link";
+          copyBtn.classList.remove("copied");
+        }, 1800);
+      } catch {
+        window.prompt("Copy this link:", url);
+      }
+    });
+
+    document.getElementById("downloadSvgBtn").addEventListener("click", () => {
+      const cfg = TARGETS[activeMode];
+      const svgMarkup = buildQrSvg(cfg.grid, cfg.url, 4);
+      const blob = new Blob([svgMarkup], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = cfg.filePrefix + ".svg";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("downloadPngBtn").addEventListener("click", () => {
+      const cfg = TARGETS[activeMode];
+      const quiet = 4;
+      const scale = 20;
+      const n = cfg.grid.length;
+      const total = (n + quiet * 2) * scale;
+      const canvas = document.createElement("canvas");
+      canvas.width = total;
+      canvas.height = total;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, total, total);
+      ctx.fillStyle = "#000000";
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (cfg.grid[r][c] === "1") {
+            ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+          }
+        }
+      }
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = cfg.filePrefix + ".png";
+      a.click();
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // Auto-show when opened with ?cv=1, ?resume=1, ?portfolio=1, #cv, #resume, or #portfolio
+    const params = new URLSearchParams(window.location.search);
+    const hash = window.location.hash.toLowerCase();
+    if (params.get("portfolio") === "1" || hash === "#portfolio") {
+      showQrCard("portfolio", "Showing Portfolio QR code.");
+    } else if (params.get("cv") === "1" || params.get("resume") === "1" || hash === "#cv" || hash === "#resume") {
+      showQrCard("resume", "Showing Resume / CV QR code.");
+    }
+  </script>
+</body>
+</html>
